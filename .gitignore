@@ -1,0 +1,20 @@
+﻿bin/
+obj/
+preview.png
+.vs/
+Tools/PresentMon.exe
+
+# Local data and credentials
+*.user
+*.suo
+*.log
+.env
+.env.*
+settings.json
+cpu-access.txt
+*.pfx
+*.pem
+*.key
+*.msi
+*.exe
+

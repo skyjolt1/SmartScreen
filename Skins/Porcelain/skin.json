@@ -1,0 +1,392 @@
+{
+  "version": 1,
+  "width": 320,
+  "height": 480,
+  "background": "#F3F0E7",
+  "elements": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 7,
+      "color": "#235F8C"
+    },
+    {
+      "type": "text",
+      "x": 14,
+      "y": 14,
+      "width": 292,
+      "height": 19,
+      "fontSize": 14,
+      "color": "#235F8C",
+      "text": "01 / PERFORMANCE"
+    },
+    {
+      "type": "image",
+      "x": 14,
+      "y": 37,
+      "width": 24,
+      "height": 24,
+      "source": "game.icon",
+      "color": "#FFFFFF",
+      "priority": 15,
+      "refreshHz": 2
+    },
+    {
+      "type": "text",
+      "x": 46,
+      "y": 37,
+      "width": 258,
+      "height": 26,
+      "fontSize": 19,
+      "color": "#202A32",
+      "source": "game.name",
+      "missingColor": "#66717A"
+    },
+    {
+      "type": "rect",
+      "x": 12,
+      "y": 72,
+      "width": 296,
+      "height": 105,
+      "color": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "x": 20,
+      "y": 77,
+      "width": 222,
+      "height": 93,
+      "fontSize": 76,
+      "color": "#202A32",
+      "source": "game.fps",
+      "missingColor": "#66717A",
+      "fixedDigits": 4,
+      "align": "center",
+      "priority": 100,
+      "refreshHz": 20,
+      "hysteresis": 2,
+      "rules": [
+        {
+          "below": 30,
+          "color": "#B32635"
+        },
+        {
+          "below": 60,
+          "color": "#A65316"
+        },
+        {
+          "below": 120,
+          "color": "#235F8C"
+        },
+        {
+          "atLeast": 120,
+          "color": "#137C55"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 248,
+      "y": 84,
+      "width": 54,
+      "height": 22,
+      "fontSize": 14,
+      "color": "#235F8C",
+      "source": "game.fps.mode",
+      "missingColor": "#66717A",
+      "align": "center",
+      "refreshHz": 5
+    },
+    {
+      "type": "text",
+      "x": 248,
+      "y": 114,
+      "width": 54,
+      "height": 18,
+      "fontSize": 11,
+      "color": "#66717A",
+      "text": "1% LOW",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 248,
+      "y": 134,
+      "width": 54,
+      "height": 28,
+      "fontSize": 21,
+      "color": "#202A32",
+      "source": "game.fps.low1",
+      "missingColor": "#66717A",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 14,
+      "y": 185,
+      "width": 170,
+      "height": 20,
+      "fontSize": 13,
+      "color": "#66717A",
+      "text": "FRAME TIME / 5S"
+    },
+    {
+      "type": "text",
+      "x": 210,
+      "y": 181,
+      "width": 96,
+      "height": 23,
+      "fontSize": 17,
+      "color": "#202A32",
+      "source": "game.frametime",
+      "missingColor": "#66717A",
+      "format": "0.0",
+      "suffix": " ms",
+      "align": "right",
+      "priority": 60,
+      "refreshHz": 10
+    },
+    {
+      "type": "graph",
+      "x": 14,
+      "y": 208,
+      "width": 292,
+      "height": 46,
+      "source": "game.frametime.sweep",
+      "color": "#235F8C",
+      "trackColor": "#E0DDD4",
+      "min": 0,
+      "max": 50,
+      "refreshHz": 10,
+      "priority": 45,
+      "rules": [
+        {
+          "below": 20,
+          "color": "#235F8C"
+        },
+        {
+          "below": 33,
+          "color": "#A65316"
+        },
+        {
+          "atLeast": 33,
+          "color": "#B32635"
+        }
+      ]
+    },
+    {
+      "type": "rect",
+      "x": 12,
+      "y": 266,
+      "width": 296,
+      "height": 74,
+      "color": "#FFFFFF"
+    },
+    {
+      "type": "rect",
+      "x": 12,
+      "y": 266,
+      "width": 4,
+      "height": 74,
+      "color": "#235F8C"
+    },
+    {
+      "type": "text",
+      "x": 24,
+      "y": 272,
+      "width": 200,
+      "height": 20,
+      "fontSize": 16,
+      "color": "#202A32",
+      "source": "cpu.name",
+      "missingColor": "#66717A"
+    },
+    {
+      "type": "text",
+      "x": 24,
+      "y": 296,
+      "width": 106,
+      "height": 32,
+      "fontSize": 28,
+      "color": "#202A32",
+      "source": "cpu.load",
+      "missingColor": "#66717A",
+      "suffix": "%",
+      "priority": 30
+    },
+    {
+      "type": "text",
+      "x": 207,
+      "y": 292,
+      "width": 88,
+      "height": 31,
+      "fontSize": 21,
+      "color": "#202A32",
+      "source": "cpu.temperature",
+      "missingColor": "#66717A",
+      "suffix": "°",
+      "align": "right",
+      "priority": 20,
+      "rules": [
+        {
+          "below": 60,
+          "color": "#202A32"
+        },
+        {
+          "below": 75,
+          "color": "#A65316"
+        },
+        {
+          "below": 85,
+          "color": "#BF5C16"
+        },
+        {
+          "atLeast": 85,
+          "color": "#B32635"
+        }
+      ]
+    },
+    {
+      "type": "bar",
+      "x": 24,
+      "y": 328,
+      "width": 270,
+      "height": 5,
+      "source": "cpu.load",
+      "color": "#235F8C",
+      "trackColor": "#E0DDD4",
+      "refreshHz": 2,
+      "priority": 25
+    },
+    {
+      "type": "rect",
+      "x": 12,
+      "y": 348,
+      "width": 296,
+      "height": 74,
+      "color": "#FFFFFF"
+    },
+    {
+      "type": "rect",
+      "x": 12,
+      "y": 348,
+      "width": 4,
+      "height": 74,
+      "color": "#235F8C"
+    },
+    {
+      "type": "text",
+      "x": 24,
+      "y": 354,
+      "width": 200,
+      "height": 20,
+      "fontSize": 16,
+      "color": "#202A32",
+      "source": "gpu.name",
+      "missingColor": "#66717A"
+    },
+    {
+      "type": "text",
+      "x": 24,
+      "y": 378,
+      "width": 106,
+      "height": 32,
+      "fontSize": 28,
+      "color": "#202A32",
+      "source": "gpu.load",
+      "missingColor": "#66717A",
+      "suffix": "%",
+      "priority": 30
+    },
+    {
+      "type": "text",
+      "x": 207,
+      "y": 374,
+      "width": 88,
+      "height": 31,
+      "fontSize": 21,
+      "color": "#202A32",
+      "source": "gpu.temperature",
+      "missingColor": "#66717A",
+      "suffix": "°",
+      "align": "right",
+      "priority": 20,
+      "rules": [
+        {
+          "below": 60,
+          "color": "#202A32"
+        },
+        {
+          "below": 75,
+          "color": "#A65316"
+        },
+        {
+          "below": 85,
+          "color": "#BF5C16"
+        },
+        {
+          "atLeast": 85,
+          "color": "#B32635"
+        }
+      ]
+    },
+    {
+      "type": "bar",
+      "x": 24,
+      "y": 410,
+      "width": 270,
+      "height": 5,
+      "source": "gpu.load",
+      "color": "#235F8C",
+      "trackColor": "#E0DDD4",
+      "refreshHz": 2,
+      "priority": 25
+    },
+    {
+      "type": "text",
+      "x": 14,
+      "y": 433,
+      "width": 138,
+      "height": 16,
+      "fontSize": 12,
+      "color": "#66717A",
+      "text": "RAM / GiB"
+    },
+    {
+      "type": "text",
+      "x": 14,
+      "y": 450,
+      "width": 138,
+      "height": 27,
+      "fontSize": 23,
+      "color": "#202A32",
+      "source": "ram.used",
+      "missingColor": "#66717A",
+      "format": "0.0"
+    },
+    {
+      "type": "text",
+      "x": 169,
+      "y": 433,
+      "width": 137,
+      "height": 16,
+      "fontSize": 12,
+      "color": "#66717A",
+      "text": "VRAM / GiB"
+    },
+    {
+      "type": "text",
+      "x": 169,
+      "y": 450,
+      "width": 137,
+      "height": 27,
+      "fontSize": 23,
+      "color": "#202A32",
+      "source": "gpu.vram.used",
+      "missingColor": "#66717A",
+      "format": "0.0"
+    }
+  ]
+}
