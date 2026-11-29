@@ -1,0 +1,33 @@
+name: Build and publish release
+on:
+  push:
+    tags:
+      - 'v0.0.23-beta'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build and run regression tests
+        shell: pwsh
+        run: |
+          dotnet build -c Release -o bin/PublicConsole
+          if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+          & .\bin\PublicConsole\SmartScreen.exe --self-test
+          if ($LASTEXITCODE -ne 0) { throw 'Tests failed' }
+      - name: Build installer and portable archive
+        shell: powershell
+        run: .\Setup\Build.ps1
+      - name: Publish prerelease
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.0.23-beta --verify-tag --prerelease --title "SmartScreen 0.0.23 Beta" --notes-file Docs/Release-0.0.23-beta.md bin/Setup023/SmartScreen-Setup-0.0.23-beta.exe bin/Setup023/SmartScreen-0.0.23-beta-win-x64.zip bin/Setup023/SHA256SUMS.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Release publication failed' }
