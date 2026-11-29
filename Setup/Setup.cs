@@ -11,7 +11,7 @@ using System.Security.Principal;
 
 internal static class Setup
 {
-    const string Version="0.0.23";
+    const string Version="0.0.23-beta";
     const string Marker="SmartScreen.install";
     const string UninstallKey=@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\SmartScreenMonitor";
     static readonly string Root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"SmartScreen");
@@ -58,7 +58,7 @@ internal static class Setup
             return;
         }
         string deps="";if(!PawnIo())deps+="\nPawnIO: не обнаружен сервис (температура CPU может быть недоступна).";
-        if(!PresentMon())deps+="\nPresentMon SDK: не обнаружен (будет использован резервный захват).";
+        if(!PresentMon())deps+="\nPresentMon SDK: не обнаружен (для FPS установите SDK или отдельно PresentMon Console).";
         if(MessageBox.Show("Установить SmartScreen "+Version+" в:\n"+Root+"\n\nВаши темы и настройки сохраняются."+deps+"\n\nПродолжить?", "SmartScreen Setup",MessageBoxButtons.YesNo,MessageBoxIcon.Question)!=DialogResult.Yes)return;
         if(Directory.Exists(Root)&&!Owned(Root))throw new IOException("Папка назначения уже существует и не принадлежит этому установщику.");
         CheckNotRunning();string stage=Root+".stage-"+Guid.NewGuid().ToString("N");string backup=Root+".backup-"+Guid.NewGuid().ToString("N");bool moved=false;
@@ -107,5 +107,6 @@ internal static class Setup
         }catch(Exception e){if(args.Length==1&&args[0]=="--verify")return 2;MessageBox.Show(e.Message,"SmartScreen Setup",MessageBoxButtons.OK,MessageBoxIcon.Error);return 1;}
     }
 }
+
 
 

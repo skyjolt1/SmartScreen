@@ -6,7 +6,7 @@
 
 SmartScreen displays gaming performance and hardware telemetry on a dedicated 320 × 480 USB screen. It is designed as a lightweight alternative to the original software, with a custom skin engine and prioritized FPS updates, without changing the display firmware.
 
-**Version: 0.0.23 Alpha.** Windows x64, C# / .NET 10, WPF, SkiaSharp.
+**Version: 0.0.23 Beta.** Windows x64, C# / .NET 10, WPF, SkiaSharp.
 
 ## Skins
 
@@ -51,10 +51,10 @@ OUT is displayed FPS; GAME is Application FPS. FG BONUS is available only when s
 
 1. Install the [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0).
 2. Install [PresentMon 2.3.1](https://github.com/GameTechDev/PresentMon/releases/tag/v2.3.1) for gaming metrics and [PawnIO](https://github.com/namazso/PawnIO.Setup/releases) for privileged CPU sensors if needed.
-3. Build from source using the instructions below, or use the installer from Releases when available. Connect the display with its virtual COM-port driver. Close the original monitor software and other applications using the port.
+3. Build from source using the instructions below, or use the installer from [Releases](https://github.com/skyjolt1/SmartScreen/releases). Connect the display with its virtual COM-port driver. Close the original monitor software and other applications using the port.
 4. Launch SmartScreen.exe, approve UAC and select a skin, orientation and screen mode.
 
-The installer checks dependencies but does not silently install them. It is currently unsigned. Do not disable system security features to install it.
+A portable ZIP is also available; extract the entire archive before launch. The installer checks dependencies but does not silently install them. It is currently unsigned. Do not disable system security features to install it.
 
 ## Build from source
 
@@ -86,7 +86,7 @@ ZIP import is available in the GUI. The archive must contain `skin.json` at its 
 
 ## Project status
 
-Early alpha. Version 0.0.23 passed 253 automated tests, including 88 skin/orientation combinations with simulated USB updates. Physical LCD rotation, long-duration stability, brightness control, sleep recovery and NVIDIA FG still require validation. Documentation is bilingual; the current application UI is Russian.
+First public preview. Version 0.0.23 passed 253 automated tests, including 88 skin/orientation combinations with simulated USB updates. Physical LCD rotation, long-duration stability, brightness control, sleep recovery and NVIDIA FG still require validation. Documentation is bilingual; the current application UI is Russian.
 
 Bug reports and suggestions are welcome through Issues. Include the version, display model and sanitized diagnostics. Do not post personal data.
 
@@ -95,4 +95,5 @@ Bug reports and suggestions are welcome through Issues. Include the version, dis
 SmartScreen source code is [MIT licensed](LICENSE). The Revision A protocol implementation adapts code from Tedd.TuringScreen; the original notice is retained in [Docs/Tedd-LICENSE.txt](Docs/Tedd-LICENSE.txt). Dependencies retain their own licenses: [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), [SkiaSharp](https://github.com/mono/SkiaSharp), [PresentMon](https://github.com/GameTechDev/PresentMon), [.NET](https://github.com/dotnet/runtime) and [PawnIO](https://pawnio.eu/). Additional protocol reference: [turing-smart-screen-python](https://github.com/mathoudebine/turing-smart-screen-python).
 
 Independent project, not affiliated with the hardware manufacturers or companies mentioned above.
+
 

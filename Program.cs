@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Diagnostics;
 using SmartScreen;
 if(args.Length==0||args.Contains("--gui")||args.Contains("--gui-smoke")){int i=Array.IndexOf(args,"--rotation");Gui.Run(args.Contains("--gui-smoke"),args.Contains("--start-minimized"),i>=0&&i+1<args.Length?int.Parse(args[i+1]):null);return;}
+if(args.Contains("--export-previews")){int i=Array.IndexOf(args,"--export-previews");if(i+1>=args.Length)throw new ArgumentException("Output directory required");string output=Path.GetFullPath(args[i+1]);Directory.CreateDirectory(output);foreach(var folder in Directory.EnumerateDirectories(Path.Combine(AppContext.BaseDirectory,"Skins"))){if(!File.Exists(Path.Combine(folder,"skin.json")))continue;string path=Path.Combine(output,Path.GetFileName(folder)+".png");File.WriteAllBytes(path,SkinPreview.Render(folder));Console.WriteLine(path);}return;}
 if(args.Contains("--monitor-check")){using var monitor=new FrameMonitor();var timer=Stopwatch.StartNew();while(timer.ElapsedMilliseconds<5000){Thread.Sleep(250);var f=monitor.Read(500);if(f.Pid>0&&f.Values.GetValueOrDefault("game.fps") is double fps){Console.WriteLine($"Selected PID={f.Pid}; {f.Name}; FPS={fps:F1}; GAME={f.Values.GetValueOrDefault("game.fps.game")}; {monitor.CaptureDiagnostic}");return;}}Console.Error.WriteLine(monitor.CaptureDiagnostic+" | "+monitor.Error);Environment.ExitCode=1;return;}
 if(args.Contains("--capture-check")){int i=Array.IndexOf(args,"--capture-check");int pid=int.Parse(args[i+1]);using var proc=Process.GetProcessById(pid);using var api=new PresentMonNative(PresentMonNative.FindDll()!);int count=0,displayCount=0,present=0;var types=new Dictionary<string,int>();var sw=Stopwatch.StartNew();while(sw.ElapsedMilliseconds<4000){api.Poll(pid,proc.ProcessName+".exe",(f,t)=>{count++;string type=f.Type??"Unknown";types[type]=types.GetValueOrDefault(type)+1;if(f.DisplayMs.HasValue)displayCount++;if(f.PresentedMs.HasValue)present++;});Thread.Sleep(25);}Console.WriteLine($"PID={pid}; frames={count}; displayed={displayCount}; presented={present}");foreach(var kv in api.ReadGameFps(500))Console.WriteLine($"chain={kv.Key}; application FPS={kv.Value:F1}");foreach(var kv in types)Console.WriteLine($"FrameType {kv.Key}: {kv.Value}");Console.WriteLine(api.GameFpsStatus);return;}
 if(args.Contains("--api-check")){var dll=PresentMonNative.FindDll();if(dll==null){Console.WriteLine("PresentMon SDK not installed");Environment.ExitCode=2;return;}try{using var api=new PresentMonNative(dll);Console.WriteLine(api.Status+" | "+dll+" | "+api.GameFpsStatus);}catch(Exception e){Console.Error.WriteLine(e.Message);Environment.ExitCode=1;}return;}
@@ -64,6 +65,7 @@ try{
         if(stop.Token.WaitHandle.WaitOne((int)Math.Max(0,25-(clock.ElapsedMilliseconds-start))))break;
     }
 }finally{stop.Cancel();Task.WaitAll(sampleTask,tx);Console.WriteLine($"USB totals: {display.BytesSent} bytes; {display.PacketsSent} packets; {clock.Elapsed.TotalSeconds:F2}s");}
+
 
 
 

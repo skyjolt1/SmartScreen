@@ -17,7 +17,7 @@ internal static class SmoothingThemeTests
         Check(f.Read(100,20,"FPS P",1550,800,false)==100,"EMA can be disabled immediately");
         var values=new Dictionary<string,double?>{{"game.fps",123},{"game.fps.out",123},{"game.fps.game",72},{"game.fps.fg_bonus",51},{"ram.load",57.5},{"cpu.power",64},{"gpu.power",157},{"gpu.clock",2720},{"game.fps.low1",94},{"game.frametime",8.1},{"cpu.load",46},{"gpu.load",78},{"cpu.temperature",63},{"gpu.temperature",71},{"ram.used",18.4},{"gpu.vram.used",7.2}};
         for(int i=0;i<8;i++)values["cpu.core["+i+"].load"]=15+i*11;
-        var strings=new Dictionary<string,string?>{{"game.name","Escape from Tarkov"},{"game.fps.mode","FPS D"},{"game.fps.label","OUT"},{"cpu.name","Ryzen 7 5700X"},{"gpu.name","RTX 5070"}};
+        var strings=new Dictionary<string,string?>{{"game.name","Example Game"},{"game.fps.mode","FPS D"},{"game.fps.label","OUT"},{"cpu.name","Ryzen 7 5700X"},{"gpu.name","RTX 5070"}};
         var graph=Enumerable.Range(0,50).Select(i=>i%12==0?35d:6+i%9d).ToArray();
         var series=new Dictionary<string,double[]>{{"game.frametime.sweep",graph}};
         foreach(var name in new[]{"Porcelain","Verdant","GlassCards","BenchmarkNeon","CompactOverlay"}){
@@ -37,5 +37,6 @@ internal static class SmoothingThemeTests
         }
     }
 }
+
 
 

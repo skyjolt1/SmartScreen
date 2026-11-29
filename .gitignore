@@ -18,3 +18,8 @@ cpu-access.txt
 *.msi
 *.exe
 
+
+# Historical local launchers
+/Start-*.cmd
+/Start-Admin.ps1
+/Start.cmd
